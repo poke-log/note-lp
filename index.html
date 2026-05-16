@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【攻略マニュアル】マインドマップ苦手克服ガイド</title>
+    <meta name="description" content="マインドマップが苦手で続かない人のための、AI活用と手書きを組み合わせた新しい思考整理術。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --primary-light: #818cf8;
+            --secondary-color: #f43f5e;
+            --bg-color: #f8fafc;
+            --text-color: #1e293b;
+            --card-bg: #ffffff;
+            --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Hero Section */
+        header {
+            text-align: center;
+            padding: 4rem 1rem;
+            background: var(--accent-gradient);
+            color: white;
+            border-radius: 0 0 50px 50px;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.2);
+            margin-bottom: 3rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Section Styling */
+        section {
+            margin-bottom: 4rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 32px;
+            background: var(--accent-gradient);
+            border-radius: 4px;
+        }
+
+        /* Card Layout */
+        .card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0, 0, 0, 0.02);
+        }
+
+        .intro-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 24px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Grid for reasons */
+        .reason-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .reason-item {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .reason-item:hover {
+            transform: translateY(-5px);
+            background: #e2e8f0;
+        }
+
+        .reason-item h3 {
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* Steps Section */
+        .step {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            align-items: flex-start;
+        }
+
+        @media (max-width: 768px) {
+            .step {
+                flex-direction: column;
+            }
+        }
+
+        .step-number {
+            background: var(--accent-gradient);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
+        }
+
+        .step-content {
+            flex-grow: 1;
+        }
+
+        .step-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .step-image {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 16px;
+            margin-top: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        /* Tag cloud */
+        .usage-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+
+        .tag {
+            background: #e0e7ff;
+            color: #4338ca;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: #1e293b;
+            color: white;
+            border-radius: 50px 50px 0 0;
+            margin-top: 5rem;
+        }
+
+        .footer-btn {
+            display: inline-block;
+            background: var(--accent-gradient);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Scroll trigger */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>マインドマップ苦手克服マニュアル</h1>
+            <p class="subtitle">「埋まらない・続かない」を卒業する思考整理の新常識</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- 導入 -->
+        <section class="visible">
+            <img src="images/1-1.png" alt="カバー画像" class="intro-image">
+            <div class="card">
+                <h2>こんな悩み、ありませんか？</h2>
+                <p>「仕事の効率化のために始めたけれど、結局白紙を前に手が止まってしまう…」</p>
+                <p>マインドマップは便利なツールですが、自由すぎるがゆえに挫折する人も多いのが現実です。ここでは、その原因を紐解き、誰でも今日から使える攻略法を提案します。</p>
+            </div>
+        </section>
+
+        <!-- 原因 -->
+        <section class="scroll-reveal">
+            <h2>なぜマインドマップが埋まらないのか？</h2>
+            <div class="card">
+                <p style="margin-bottom: 1.5rem;">挫折の原因は、マインドマップという「形式」に縛られすぎていることにあります。</p>
+                <div class="reason-grid">
+                    <div class="reason-item">
+                        <h3>1. 形の制約</h3>
+                        <p>中心から広がる放射状の形が、直線的や飛躍的な思考を邪魔してしまうことがあります。</p>
+                    </div>
+                    <div class="reason-item">
+                        <h3>2. 結びつきの難しさ</h3>
+                        <p>複雑に絡み合う頭の中を、二次元の平面に落とし込むのは意外と高度な技術です。</p>
+                    </div>
+                    <div class="reason-item">
+                        <h3>3. 構造へのプレッシャー</h3>
+                        <p>「最初から綺麗に作らなきゃ」という思いが、自由な発想を止めてしまいます。</p>
+                    </div>
+                </div>
+                <img src="images/2-1.png" alt="放射状の構造" class="step-image" style="margin: 2rem auto; display: block;">
+            </div>
+        </section>
+
+        <!-- 攻略法 -->
+        <section class="scroll-reveal">
+            <h2>挫折しないための3ステップ攻略法</h2>
+            
+            <!-- Step 1 -->
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>AIに土台を投げ出す</h3>
+                    <p>白紙から始める必要はありません。まずはAIにトピックを投げ、マインドマップの「案」を作ってもらいましょう。AIの提案を叩き台にすることで、思考のスイッチが入りやすくなります。</p>
+                    <img src="images/5.png" alt="AI活用" class="step-image">
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>「汚い手書き」から始める</h3>
+                    <p>最初から清書しようとせず、まずは裏紙などに殴り書きしましょう。キーワードや記号を自由に散りばめ、頭の中を出し切った後で、マインドマップに整理し直すのが正解です。</p>
+                    <img src="images/3-2.png" alt="手書き" class="step-image">
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>使用用途を「2つだけ」に絞る</h3>
+                    <p>万能ツールとして使おうとせず、まずは特定の用途に限定してみましょう。慣れるまでは以下の2つがおすすめです。</p>
+                    <div class="usage-tags">
+                        <span class="tag">📚 学習内容の整理</span>
+                        <span class="tag">💡 アイデア出し</span>
+                        <span class="tag">📅 プロジェクト計画</span>
+                        <span class="tag">📝 会議の議事録</span>
+                    </div>
+                    <img src="images/IMG_0038-1.jpg" alt="具体例" class="step-image">
+                </div>
+            </div>
+        </section>
+
+        <!-- まとめ -->
+        <section class="scroll-reveal">
+            <div class="card" style="background: var(--accent-gradient); color: white; text-align: center; border: none;">
+                <h2>まとめ：自分に合った「思考の形」を</h2>
+                <p>マインドマップはあくまで手段です。ルールに縛られず、AIや手書きを組み合わせて、あなたが一番スッキリする形を見つけてください。</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Poke-Log. All Rights Reserved.</p>
+            <p>思考を整理して、自由な時間を手に入れよう。</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll animation
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
